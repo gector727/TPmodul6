@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Diagnostics;
 
 namespace TPmodul6_103082400004
 {
-    internal class SayaTubeVideo
+    public class SayaTubeVideo
     {
         private int id;
         private string title;
@@ -14,16 +15,29 @@ namespace TPmodul6_103082400004
 
         public SayaTubeVideo(string title)
         {
+            Debug.Assert(title != null && title.Length <= 100, "Error: Judul video memiliki panjang maksimal 100 karakter dan tidak berupa null.");
+
             Random rnd = new Random();
             this.id = rnd.Next(10000, 99999);
-
             this.title = title;
             this.playCount = 0;
         }
 
         public void IncreasePlayCount(int count)
         {
-            playCount += count;
+            Debug.Assert(count <= 10000000 && count >= 0, "Error: Input penambahan play count maksimal 10.000.000 per panggilan.");
+            try
+            {
+                checked
+                {
+                    playCount += count;
+                }
+            }
+            catch (OverflowException e)
+            {
+                Console.WriteLine("\n[Exception Caught] Penambahan play count melebihi batas tertinggi integer!");
+                Console.WriteLine("Pesan Error: " + e.Message);
+            }
         }
 
         public void PrintVideoDetails()
